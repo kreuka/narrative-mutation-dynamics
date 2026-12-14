@@ -1,0 +1,8 @@
+{
+ "archive_size": 112276,
+ "encode_ms": 109.36489820480347,
+ "retrieval_ms": 53.50683808326721,
+ "mutation_features_ms": 1.3943827152252197,
+ "tman_inference_ms": 8.665131330490112,
+ "total_ms": 172.931250333786
+}

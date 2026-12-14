@@ -1,0 +1,7 @@
+tau,variant,val_auc
+tau75,content only,0.7509019958772983
+tau75,content + soft CM,0.750135091833948
+tau75,content + soft CM + knn(tau),0.750407552330506
+tau75,+ anchored SMD,0.7659500676295555
+tau75,+ lineage SMD,0.7517315824076916
+tau75,+ anchored + lineage SMD,0.7640740847210733
