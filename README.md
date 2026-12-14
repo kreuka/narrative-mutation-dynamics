@@ -36,3 +36,7 @@ threshold and hyperparameters were selected on the training period; the test per
 
 ## Files
 `src/features.py` – mutation operators (Table 1 of the paper); `src/tman.py` – TMAN; `results/` – result tables.
+
+## License
+
+The code is released under the MIT License (see `LICENSE`). The FACTors dataset is distributed by its authors under its own terms.
