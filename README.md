@@ -50,8 +50,10 @@ Full tables with confidence intervals and paired bootstrap tests are in `results
 
 ## Leakage control
 Features of a claim use only claims fact-checked at least one calendar day earlier; their verdicts are public at
-prediction time. Content scores used in stacked models are 5-fold cross-fitted on the training period. The
+prediction time. Content scores used in stacked models are cross-fitted on the training period (5 folds; 3 folds for RoBERTa). The
 threshold and hyperparameters were selected on the training period; the test period was used once.
 
 ## Files
-`src/features.py` – mutation operators (Table 1 of the paper); `src/tman.py` – TMAN; `results/` – result tables.
+`src/features.py` – mutation operators (Table 1 of the paper); `src/tman.py` – TMAN; `results/` – result tables;
+`results/factors_claim_splits.csv` – FACTors identifiers, dates, labels and the train/test membership of every claim
+in both temporal splits.
