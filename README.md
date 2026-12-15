@@ -26,8 +26,27 @@ python factors_significance.py tau75_2023           # paired bootstrap
 python factors_ablation.py tau75 2023-01-01         # ablations
 python factors_runtime.py                           # online cost per claim
 ```
-`src/run_all.sh tau75` runs the evaluation chain. `colab/factors_roberta.ipynb` fine-tunes a RoBERTa baseline on a
-GPU (bundle built by `src/make_colab_factors.py`); `src/factors_roberta_fusion.py` evaluates it and its fusion with SMD.
+`src/run_all.sh tau75` runs the evaluation chain.
+
+### RoBERTa baseline (GPU, Google Colab)
+1. `python src/make_colab_factors.py` builds `colab/factors_colab_bundle.zip` (claim texts, labels, split).
+2. Open `colab/factors_roberta.ipynb` in Colab, select a T4 GPU, *Run all*, upload the bundle when asked
+   (about 40–60 min). It fine-tunes roberta-base (3-fold out-of-fold on the training period, full model for the test
+   period) and downloads `factors_roberta.csv`; the file used in the paper is included in `colab/`.
+3. `python src/factors_roberta_fusion.py tau75` evaluates RoBERTa, its fusion with claim matching and SMD, and
+   TMAN / TMAN-L with the RoBERTa content score; `python src/roberta_runtime.py` measures its CPU inference time.
+
+## Main results (test period from 1 January 2023, 36 376 claims; ROC-AUC)
+| Method | ROC-AUC |
+|---|---|
+| TF-IDF + logistic regression | 0.797 |
+| TF-IDF + claim matching + SMD (gradient boosting) | 0.805 |
+| TMAN, TF-IDF content (CPU only) | 0.810 |
+| RoBERTa (fine-tuned) | 0.844 |
+| RoBERTa + claim matching + SMD | 0.845 |
+| TMAN-L (lineage and verdicts, no mutation inputs), RoBERTa content | 0.851 |
+
+Full tables with confidence intervals and paired bootstrap tests are in `results/`.
 
 ## Leakage control
 Features of a claim use only claims fact-checked at least one calendar day earlier; their verdicts are public at
@@ -36,7 +55,3 @@ threshold and hyperparameters were selected on the training period; the test per
 
 ## Files
 `src/features.py` – mutation operators (Table 1 of the paper); `src/tman.py` – TMAN; `results/` – result tables.
-
-## License
-
-The code is released under the MIT License (see `LICENSE`). The FACTors dataset is distributed by its authors under its own terms.
